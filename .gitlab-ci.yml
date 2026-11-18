@@ -20,9 +20,9 @@ include:
       - "/includes/include.drupalci.workflows.yml"
 
 variables:
-  # For now, build and test with Drupal 11.4 and PHP 8.4.
+  # For now, build and test with Drupal 11.4 and PHP 8.5.
   DRUPAL_CORE: "11.4.x-dev"
-  _TARGET_PHP: "8.4"
+  _TARGET_PHP: "8.5"
   # The module allows Drupal ^11.4 || ^12.
   # Uncomment to also test the next core version:
   # OPT_IN_TEST_NEXT_MAJOR: '1'
