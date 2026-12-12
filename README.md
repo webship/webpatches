@@ -131,3 +131,7 @@ from [`docs/`](docs/) by the GitLab Templates `pages` job).
 - [`tests/webship-js/`](tests/webship-js/) — a webship-js (Playwright +
   Cucumber-js) BDD suite for the report and the settings form, run against a
   live site: `cd tests/webship-js && npm install && LAUNCH_URL=https://your-site npm test`.
+
+## Sponsor
+
+This project is free and open source. If it helps your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps the Webship projects working with every new Drupal release.
