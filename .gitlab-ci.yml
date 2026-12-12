@@ -27,3 +27,9 @@ variables:
   # Uncomment to also test the next core version:
   # OPT_IN_TEST_NEXT_MAJOR: '1'
   _PHPUNIT_CONCURRENT: '1'
+
+# Up to Drupal 11.4 the CI templates kept deprecations from failing a test; from
+# 11.5 they fail it. Keep the earlier behaviour.
+phpunit:
+  variables:
+    _PHPUNIT_EXTRA: "--suppress-deprecations"
