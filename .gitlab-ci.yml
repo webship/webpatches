@@ -20,8 +20,10 @@ include:
       - "/includes/include.drupalci.workflows.yml"
 
 variables:
-  # For now, build and test with Drupal 11.4 and PHP 8.5.
-  DRUPAL_CORE: "11.4.x-dev"
+  # Build and test with Drupal 12 and PHP 8.5: the project requires Drupal ^12.
+  DRUPAL_CORE: "^12"
+  # The CI templates give the composer job their stable core (11.5); _TARGET_CORE wins.
+  _TARGET_CORE: "^12"
   _TARGET_PHP: "8.5"
   # The module allows Drupal ^11.4 || ^12.
   # Uncomment to also test the next core version:
