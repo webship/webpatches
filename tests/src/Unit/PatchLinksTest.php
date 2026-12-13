@@ -4,23 +4,21 @@ namespace Drupal\Tests\webpatches\Unit;
 
 use Drupal\Tests\UnitTestCase;
 use Drupal\webpatches\PatchLinks;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Tests the links derived for a patch on the Web Patches report.
- *
- * @coversDefaultClass \Drupal\webpatches\PatchLinks
- *
- * @group webpatches
  */
+#[CoversClass(PatchLinks::class)]
+#[Group('webpatches')]
 class PatchLinksTest extends UnitTestCase {
 
   /**
    * Tests that a drupal.org issue reference is found in a description.
-   *
-   * @dataProvider providerIssue
-   * @covers ::issueId
-   * @covers ::issueUrl
    */
+  #[DataProvider('providerIssue')]
   public function testIssue(string $description, ?string $expected): void {
     $this->assertSame($expected, PatchLinks::issueId($description));
     $this->assertSame(
@@ -45,11 +43,8 @@ class PatchLinksTest extends UnitTestCase {
 
   /**
    * Tests that the merge request id is read from a patch file name.
-   *
-   * @dataProvider providerMergeRequest
-   * @covers ::mergeRequestId
-   * @covers ::mergeRequestUrl
    */
+  #[DataProvider('providerMergeRequest')]
   public function testMergeRequest(string $package, string $url, ?string $id, ?string $expected): void {
     $this->assertSame($id, PatchLinks::mergeRequestId($url));
     $this->assertSame($expected, PatchLinks::mergeRequestUrl($package, $url));
@@ -89,11 +84,8 @@ class PatchLinksTest extends UnitTestCase {
 
   /**
    * Tests the project and package page links.
-   *
-   * @dataProvider providerPackageUrl
-   * @covers ::drupalProject
-   * @covers ::packageUrl
    */
+  #[DataProvider('providerPackageUrl')]
   public function testPackageUrl(string $package, ?string $project, ?string $expected): void {
     $this->assertSame($project, PatchLinks::drupalProject($package));
     $this->assertSame($expected, PatchLinks::packageUrl($package));

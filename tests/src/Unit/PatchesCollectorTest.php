@@ -5,14 +5,14 @@ namespace Drupal\Tests\webpatches\Unit;
 use Drupal\Tests\UnitTestCase;
 use Drupal\webpatches\PatchesCollector;
 use Drupal\webpatches\PatchesCollectorInterface;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Tests that the collector reads and filters patch declarations.
- *
- * @coversDefaultClass \Drupal\webpatches\PatchesCollector
- *
- * @group webpatches
  */
+#[CoversClass(PatchesCollector::class)]
+#[Group('webpatches')]
 class PatchesCollectorTest extends UnitTestCase {
 
   /**
@@ -82,8 +82,6 @@ class PatchesCollectorTest extends UnitTestCase {
 
   /**
    * Tests that root and patches file declarations are both listed.
-   *
-   * @covers ::getPatches
    */
   public function testReadsRootAndPatchesFile(): void {
     $this->writeJson('composer.json', [
@@ -109,9 +107,6 @@ class PatchesCollectorTest extends UnitTestCase {
 
   /**
    * Tests that only allowlisted dependency packages contribute patches.
-   *
-   * @covers ::getPatches
-   * @covers ::getIgnoredPatches
    */
   public function testDependencyAllowlist(): void {
     $this->writeJson('composer.json', []);
@@ -152,8 +147,6 @@ class PatchesCollectorTest extends UnitTestCase {
 
   /**
    * Tests that extra.patches-ignore moves a single patch to the ignored list.
-   *
-   * @covers ::getIgnoredPatches
    */
   public function testPatchesIgnoreDropsASinglePatch(): void {
     $this->writeJson('composer.json', [
@@ -195,8 +188,6 @@ class PatchesCollectorTest extends UnitTestCase {
 
   /**
    * Tests that the report can be limited to installed packages.
-   *
-   * @covers ::getPatches
    */
   public function testOnlyInstalledPackages(): void {
     $this->writeJson('composer.json', [
@@ -223,8 +214,6 @@ class PatchesCollectorTest extends UnitTestCase {
 
   /**
    * Tests that a custom patches file is read when it is enabled.
-   *
-   * @covers ::getPatches
    */
   public function testCustomPatchesFile(): void {
     $this->writeJson('composer.json', []);
@@ -256,9 +245,6 @@ class PatchesCollectorTest extends UnitTestCase {
    * Published releases of the module used to carry a leftover extra.patches
    * block; the reporter must not present its own stale metadata as an
    * ignored patching source.
-   *
-   * @covers ::getPatchProviders
-   * @covers ::getIgnoredPatches
    */
   public function testOwnPackageIsNotReported(): void {
     $this->writeJson('composer.json', []);
@@ -296,8 +282,6 @@ class PatchesCollectorTest extends UnitTestCase {
 
   /**
    * Tests the allowed / not allowed verdict for each patching package.
-   *
-   * @covers ::getPatchProviders
    */
   public function testPatchProviders(): void {
     $this->writeJson('composer.json', [
@@ -356,8 +340,6 @@ class PatchesCollectorTest extends UnitTestCase {
 
   /**
    * Tests which patches file Composer Patches would read.
-   *
-   * @covers ::getSources
    */
   public function testPatchesFileResolution(): void {
     // Composer Patches v2 reads extra.composer-patches.patches-file.
@@ -386,8 +368,6 @@ class PatchesCollectorTest extends UnitTestCase {
 
   /**
    * Tests the patches.lock.json sync check.
-   *
-   * @covers ::getLockStatus
    */
   public function testLockStatus(): void {
     $this->writeJson('composer.json', []);
@@ -449,8 +429,6 @@ class PatchesCollectorTest extends UnitTestCase {
 
   /**
    * Tests that the display filter does not affect the lock comparison.
-   *
-   * @covers ::getLockStatus
    */
   public function testLockStatusIgnoresDisplayFilter(): void {
     $this->writeJson('composer.json', [
@@ -476,8 +454,6 @@ class PatchesCollectorTest extends UnitTestCase {
 
   /**
    * Tests that disabling the dependency source empties the provider list.
-   *
-   * @covers ::getPatchProviders
    */
   public function testProvidersRespectSourceToggle(): void {
     $this->writeJson('composer.json', []);
@@ -509,10 +485,6 @@ class PatchesCollectorTest extends UnitTestCase {
 
   /**
    * Tests that the Composer Patches 2.x list format is read everywhere.
-   *
-   * @covers ::getPatches
-   * @covers ::getIgnoredPatches
-   * @covers ::getLockStatus
    */
   public function testListFormat(): void {
     $this->writeJson('composer.json', [

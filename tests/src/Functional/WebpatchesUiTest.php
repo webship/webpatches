@@ -3,12 +3,14 @@
 namespace Drupal\Tests\webpatches\Functional;
 
 use Drupal\Tests\BrowserTestBase;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests the Web Patches report and settings pages.
- *
- * @group webpatches
  */
+#[Group('webpatches')]
+#[RunTestsInSeparateProcesses]
 class WebpatchesUiTest extends BrowserTestBase {
 
   /**
