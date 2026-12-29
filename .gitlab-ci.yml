@@ -20,15 +20,17 @@ include:
       - "/includes/include.drupalci.workflows.yml"
 
 variables:
-  # Build and test with Drupal 12 and PHP 8.5: the project requires Drupal ^12.
-  DRUPAL_CORE: "^12"
-  # The CI templates give the composer job their stable core (11.5); _TARGET_CORE wins.
-  _TARGET_CORE: "^12"
-  _TARGET_PHP: "8.5"
+  # Build and test with Drupal 12 (set in the composer job below) and PHP 8.6: the project requires Drupal ^12.
+  _TARGET_PHP: "8.6"
   # The module allows Drupal ^11.4 || ^12.
   # Uncomment to also test the next core version:
   # OPT_IN_TEST_NEXT_MAJOR: '1'
   _PHPUNIT_CONCURRENT: '1'
+
+composer:
+  variables:
+    # The CI templates give the composer job their stable core (11.5): build Drupal 12.
+    DRUPAL_CORE: "^12"
 
 # Up to Drupal 11.4 the CI templates kept deprecations from failing a test; from
 # 11.5 they fail it. Keep the earlier behaviour.
